@@ -66,7 +66,7 @@ See `.env.example`. Never commit `.env`, Meta access tokens, database credential
 
 - Airtel Money: `0880902836`
 - TNM Mpamba: `0880902836`
-- Default plan: MWK 5,000 / 30 days (seeded by migration; can be changed in the database/admin API)
+- Default plan: MWK 15,000 / 30 days (seeded by migration; can be changed in the database/admin API)
 - Customer submits method, transaction reference, payer number and amount.
 - The same transaction reference cannot be submitted twice (case-insensitive unique index).
 - Admin reviews the claim and approves/rejects it. Approval activates the subscription; rejection requires a reason.
@@ -122,7 +122,7 @@ The default `APP_URL` in `render.yaml` assumes the Render service hostname `bizp
 Use a managed PostgreSQL database, HTTPS, persistent environment secrets, automated encrypted backups, centralized logs, monitoring and a process manager/container. Restrict administrator access, rotate secrets, configure Meta webhook retries and test restore procedures before inviting real businesses.
 
 ## Subscription and mobile refinements (2026-12-30)
-- The public pricing section and in-workspace subscription page both display the MWK 5,000 / 30-day Business plan and the Malawi Airtel Money / TNM Mpamba payment number.
+- The public pricing section and in-workspace subscription page both display the MWK 15,000 / 30-day Business plan and the Malawi Airtel Money / TNM Mpamba payment number.
 - Transaction reference is optional. Payment method, payer phone and amount remain required.
 - Submitting payment details activates the workspace immediately for the plan duration. The payment claim remains visible to the administrator for wallet verification; rejecting an unverified claim revokes that provisional subscription.
 - The database migration `004_optional_payment_reference.sql` makes the reference nullable and only enforces uniqueness when a reference is supplied. The server applies this migration during startup.
