@@ -41,7 +41,7 @@ q('SELECT COUNT(*) total FROM customers WHERE business_id=$1 AND archived_at IS 
 q('SELECT COUNT(*) total FROM products WHERE business_id=$1 AND active=true AND track_inventory=true AND stock_quantity<=low_stock_threshold'),
 q("SELECT COUNT(*) total FROM bookings WHERE business_id=$1 AND starts_at>=now() AND starts_at<now()+interval '7 days' AND status NOT IN ('cancelled','missed')"),
 q("SELECT COALESCE(SUM(amount),0) amount FROM financial_transactions WHERE business_id=$1 AND type IN ('payment','income')"),
-q("SELECT COALESCE(SUM(o.total-COALESCE((SELECT SUM(f.amount) FROM financial_transactions f WHERE f.business_id=o.business_id AND f.order_id=o.id AND f.type IN ('payment','income')),0)),0) amount FROM orders o WHERE o.business_id=$1 AND o.payment_status<>'paid'")
+q("SELECT COALESCE(SUM(total)-COALESCE((SELECT SUM(amount) FROM financial_transactions f WHERE f.business_id=o.business_id AND f.order_id=o.id AND f.type IN ('payment','income')),0),0) amount FROM orders o WHERE business_id=$1 AND payment_status<>'paid'")
 ]);return {todaySales:Number(today.amount),weeklySales:Number(week.amount),monthlySales:Number(month.amount),monthlyExpenses:Number(expenses.amount),estimatedMonthlyProfit:Number(month.amount)-Number(expenses.amount),orders:Number(orders.total),pendingOrders:Number(orders.pending),customers:Number(customers.total),lowStock:Number(low.total),upcomingBookings:Number(bookings.total),totalReceived:Number(received.amount),outstanding:Number(outstanding.amount)};}
 function makeToken(){return crypto.randomBytes(32).toString('hex')}
 module.exports={resourceMap,safeFields,audit,createOrder,recordTransaction,dashboard,makeToken};

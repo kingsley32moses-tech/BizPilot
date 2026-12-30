@@ -8,10 +8,10 @@
     "start": "node server/src/index.js",
     "dev": "node --watch server/src/index.js",
     "test": "node --test server/test/*.test.js",
-    "check": "node --check server/src/index.js && node --check server/src/whatsapp.js && node --check server/src/services.js && node --check app.js && node --check public/app.js"
+    "check": "node --check server/src/index.js && node --check server/src/db.js && node --check server/src/db-config.js && node --check server/src/whatsapp.js && node --check server/src/services.js && node --check app.js && node --check public/app.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
