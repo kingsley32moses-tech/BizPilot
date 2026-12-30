@@ -25,3 +25,22 @@ test('built-in finance management is included without requiring a bank connectio
   for (const feature of ['Income & expense categories','Budgets','Payroll records','Profit & loss','No bank connection required']) assert.ok(ui.includes(feature));
   assert.match(server, /003_finance_management\.sql/);
 });
+
+test('subscription accepts optional references and activates workspace immediately on payment submission', () => {
+  const api = read('server/src/index.js'), ui = read('public/app.js'), migration = read('server/migrations/004_optional_payment_reference.sql');
+  assert.match(api, /reference:z\.string\(\)\.trim\(\)\.max\(100\)\.optional\(\)/);
+  assert.match(api, /reference=\(d\.reference\|\|'\'\)\.trim\(\)\|\|null/);
+  assert.ok(api.includes("VALUES($1,$2,'active',now(),now()+($3 * interval '1 day'))"));
+  assert.match(migration, /ALTER COLUMN reference DROP NOT NULL/);
+  assert.match(ui, /Transaction reference <span class="optional-label">Optional/);
+  assert.match(ui, /Submit payment & activate workspace/);
+});
+
+test('mobile workspace layout prevents horizontal white gutters and displays payment instructions', () => {
+  const css = read('public/styles.css'), ui = read('public/app.js'), home = read('public/index.html');
+  assert.match(css, /html\{width:100%;max-width:100%;overflow-x:hidden\}/);
+  assert.match(css, /\.app-view\{width:100%;max-width:100vw/);
+  assert.match(ui, /payment-instructions/);
+  assert.match(home, /Send to 0880902836/);
+  assert.match(home, /MWK 5,000 gives your business 30 days/);
+});
