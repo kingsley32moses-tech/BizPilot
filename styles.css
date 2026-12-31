@@ -169,3 +169,23 @@ td{text-transform:none}.table-wrap td:not(:has(button,select)){text-transform:no
 .how-section{background:var(--canvas);color:var(--ink);border-block:1px solid var(--line)}.steps li::before{color:var(--brand);font-size:36px}
 .big,.big.owed{background:#fff;color:var(--ink);border:1px solid var(--line)}.big small,.big span{color:var(--muted);opacity:1}.big.owed b{color:var(--stamp)}
 .receipt strong,.ruled{color:var(--ink)}.ruled{border-top-width:1px}
+.tour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden;color:var(--ink)}
+.tour::backdrop{background:transparent}
+.tour-ring{position:fixed;border:3px solid #fff;border-radius:10px;box-shadow:0 0 0 200vmax rgba(0,0,0,.6);pointer-events:none}
+.tour-arrow{position:fixed;width:24px;text-align:center;color:#fff;font-size:24px;line-height:28px}
+.tour-card{position:fixed;left:50%;transform:translateX(-50%);width:min(380px,calc(100% - 32px));background:#fff;border-radius:12px;padding:18px}
+.tour-card h2{margin:6px 0 8px}.tour-card div{display:flex;gap:8px;justify-content:flex-end}
+
+/* Homepage cards */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:linear-gradient(180deg,#e6f1eb,#fff)}
+.demo{box-shadow:0 18px 40px rgba(16,74,48,.14);background:#fff}
+#features .ruled{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;border:0}
+#features .ruled>div{display:block;padding:22px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(16,74,48,.08)}
+#features .ruled dt::before{content:var(--i);display:grid;place-items:center;width:44px;height:44px;margin-bottom:12px;border-radius:12px;background:var(--brand-soft);font-size:22px}
+#features .ruled dd{margin:6px 0 0;color:var(--muted)}
+#features div:nth-child(1){--i:"👥"}#features div:nth-child(2){--i:"🛍️"}#features div:nth-child(3){--i:"📦"}
+#features div:nth-child(4){--i:"💰"}#features div:nth-child(5){--i:"🧾"}#features div:nth-child(6){--i:"🤝"}
+.steps li{background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:14px;padding:20px;box-shadow:0 6px 20px rgba(16,74,48,.08)}
+.receipt{border-radius:14px;border-top:5px solid var(--brand);box-shadow:0 14px 34px rgba(16,74,48,.13)}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:10px;background:#fff;box-shadow:0 3px 12px rgba(16,74,48,.06)}
