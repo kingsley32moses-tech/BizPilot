@@ -41,6 +41,6 @@ test('mobile workspace layout prevents horizontal white gutters and displays pay
   assert.match(css, /html\{width:100%;max-width:100%;overflow-x:hidden\}/);
   assert.match(css, /\.app-view\{width:100%;max-width:100vw/);
   assert.match(ui, /payment-instructions/);
-  assert.match(home, /Send to 0880902836/);
-  assert.match(home, /MWK 5,000 gives your business 30 days/);
+  assert.doesNotMatch(home, /0880902836/);
+  assert.match(home, /MWK 15,000 gives your business 30 days/);
 });
